@@ -14,7 +14,7 @@ on:
       - "secret.opam"
   workflow_dispatch:
   schedule:
-    - cron: "17 5 * * 1"
+    - cron: "17 5 1 * *"
 
 permissions:
   contents: read
@@ -74,6 +74,7 @@ jobs:
   windows:
     name: windows-mingw / OCaml 5.4
     runs-on: windows-latest
+    if: github.event_name != 'schedule'
     timeout-minutes: 45
     defaults:
       run:
